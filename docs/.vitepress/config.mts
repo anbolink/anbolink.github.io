@@ -11,16 +11,18 @@ function toCleanPath(relativePath: string): string {
 }
 
 export default defineConfig({
-  title: "AnBoLink Engineering Docs",
+  title: "AnBoLink Technical Docs",
   description:
-    "Open-source proxy diagnostics, HTTP/SOCKS5 protocol guides, ASN verification, and Linux network gateway checklists.",
+    "Technical documentation for AnBoLink: Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, Linux Network Gateways, and open-source diagnostics.",
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
     hostname: SITE_URL
   },
   head: [
-    ["link", { rel: "icon", href: "/favicon.ico" }],
+    ["link", { rel: "icon", type: "image/png", href: "/icon-v8.png" }],
+    ["link", { rel: "icon", href: "/favicon-v8.ico", sizes: "any" }],
+    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon-v8.png" }],
     ["meta", { name: "theme-color", content: "#0581fa" }]
   ],
   transformHead({ pageData, title, description }) {
@@ -56,21 +58,28 @@ export default defineConfig({
       lang: "en-US",
       themeConfig: {
         nav: [
-          { text: "CLI", link: "/cli/getting-started", activeMatch: "^/cli/" },
+          { text: "Products", link: "/products/overview", activeMatch: "^/products/" },
           {
             text: "Guides",
             link: "/guides/http-proxy-connection-reset-vs-socks5",
             activeMatch: "^/guides/"
           },
+          { text: "CLI", link: "/cli/getting-started", activeMatch: "^/cli/" },
           { text: "Online Tools", link: "/tools" },
           { text: "AnBoLink.com", link: "https://www.anbolink.com" }
         ],
         sidebar: [
           {
-            text: "proxy-check-cli",
+            text: "Products & Access Modes",
             items: [
-              { text: "Getting Started", link: "/cli/getting-started" },
-              { text: "SOCKS5 vs HTTP CONNECT", link: "/cli/protocols" }
+              { text: "Architecture & Selection Overview", link: "/products/overview" },
+              { text: "Shared IP Data Plans", link: "/products/shared-data-plans" },
+              {
+                text: "Dedicated Native & ISP Residential IPs",
+                link: "/products/dedicated-residential-ip"
+              },
+              { text: "HTTP / SOCKS5 Proxy Access", link: "/products/http-socks5-proxy" },
+              { text: "Linux Network Gateway", link: "/products/linux-network-gateway" }
             ]
           },
           {
@@ -91,12 +100,19 @@ export default defineConfig({
             ]
           },
           {
+            text: "proxy-check-cli",
+            items: [
+              { text: "Getting Started", link: "/cli/getting-started" },
+              { text: "SOCKS5 vs HTTP CONNECT", link: "/cli/protocols" }
+            ]
+          },
+          {
             text: "Browser Diagnostics",
             items: [{ text: "Online Network Tools", link: "/tools" }]
           }
         ],
         footer: {
-          message: "MIT Licensed · Open-Source Networking Documentation",
+          message: "MIT Licensed · Open-Source Networking & IP Access Documentation",
           copyright: "Copyright © 2026 AnBoLink · https://www.anbolink.com"
         }
       }
@@ -107,24 +123,28 @@ export default defineConfig({
       link: "/zh/",
       title: "AnBoLink 技术文档",
       description:
-        "开源代理检测 CLI、HTTP/SOCKS5 协议排查、ASN 与住宅 IP 核验及 Linux 网络网关排错指南。",
+        "AnBoLink 通用流量套餐、独享原生/住宅/家宽 IP、HTTP/SOCKS5 代理 IP、Linux 透明网关接入文档与开源网络排错指南。",
       themeConfig: {
         nav: [
-          { text: "命令行工具", link: "/zh/cli/getting-started", activeMatch: "^/zh/cli/" },
+          { text: "产品与接入", link: "/zh/products/overview", activeMatch: "^/zh/products/" },
           {
             text: "排错指南",
             link: "/zh/guides/http-proxy-connection-reset-vs-socks5",
             activeMatch: "^/zh/guides/"
           },
-          { text: "在线检测工具", link: "/zh/tools" },
+          { text: "CLI 工具", link: "/zh/cli/getting-started", activeMatch: "^/zh/cli/" },
+          { text: "在线检测", link: "/zh/tools" },
           { text: "AnBoLink 官网", link: "https://www.anbolink.com/zh" }
         ],
         sidebar: [
           {
-            text: "proxy-check-cli",
+            text: "产品与接入方式",
             items: [
-              { text: "快速上手", link: "/zh/cli/getting-started" },
-              { text: "SOCKS5 与 HTTP CONNECT 协议解析", link: "/zh/cli/protocols" }
+              { text: "产品架构与选型总览", link: "/zh/products/overview" },
+              { text: "通用流量套餐（共享 IP）", link: "/zh/products/shared-data-plans" },
+              { text: "独享原生 · 住宅 · 家宽 IP", link: "/zh/products/dedicated-residential-ip" },
+              { text: "HTTP / SOCKS5 代理 IP", link: "/zh/products/http-socks5-proxy" },
+              { text: "Linux 透明网关", link: "/zh/products/linux-network-gateway" }
             ]
           },
           {
@@ -145,6 +165,13 @@ export default defineConfig({
             ]
           },
           {
+            text: "proxy-check-cli",
+            items: [
+              { text: "快速上手", link: "/zh/cli/getting-started" },
+              { text: "SOCKS5 与 HTTP CONNECT 协议解析", link: "/zh/cli/protocols" }
+            ]
+          },
+          {
             text: "浏览器工具",
             items: [{ text: "在线网络检测工具总览", link: "/zh/tools" }]
           }
@@ -156,7 +183,7 @@ export default defineConfig({
           next: "下一篇"
         },
         footer: {
-          message: "MIT 开源协议 · 网络工程与排错文档",
+          message: "MIT 开源协议 · IP 接入架构与网络排错文档",
           copyright: "Copyright © 2026 AnBoLink · https://www.anbolink.com/zh"
         }
       }
