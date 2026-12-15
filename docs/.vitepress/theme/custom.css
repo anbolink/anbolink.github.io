@@ -1,0 +1,29 @@
+:root {
+  --vp-c-brand-1: #0670d6;
+  --vp-c-brand-2: #0581fa;
+  --vp-c-brand-3: #0560b5;
+  --vp-c-brand-soft: rgba(5, 129, 250, 0.12);
+}
+
+.dark {
+  --vp-c-brand-1: #4da3ff;
+  --vp-c-brand-2: #1677f2;
+  --vp-c-brand-3: #0581fa;
+  --vp-c-brand-soft: rgba(22, 119, 242, 0.18);
+}
+
+.VPNavBar .VPNavBarTitle .logo {
+  border-radius: 6px;
+}
+
+.VPButton.brand {
+  border-radius: 8px;
+}
+
+.VPButton.alt {
+  border-radius: 8px;
+}
+
+.VPFeature {
+  border-radius: 12px;
+}
