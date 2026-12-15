@@ -1,17 +1,21 @@
 ---
 title: Getting Started with proxy-check-cli
-description: Install and run @anbolink/proxy-check-cli to test HTTP CONNECT and SOCKS5 proxies, compare direct DNS resolution, and inspect exit IP and ASN metadata.
+description: Install and run @anbolink/proxy-check-cli to batch-check HTTP CONNECT and SOCKS5 proxies, mask credentials, compare direct DNS, and output JSON.
 ---
 
 # Getting Started with `proxy-check-cli`
 
-[`proxy-check-cli`](https://github.com/anbolink/proxy-check-cli) is a zero-dependency Node.js (`>= 20`) CLI for verifying **HTTP CONNECT** and **SOCKS5** (`socks5://` / `socks5h://`) proxies from the terminal.
+[`proxy-check-cli`](https://github.com/anbolink/proxy-check-cli) is an open-source, zero-dependency Node.js (`>= 20`) CLI for verifying **HTTP CONNECT** and **SOCKS5** (`socks5://` / `socks5h://`) proxies directly from your terminal.
 
-It helps isolate whether an issue comes from proxy credentials, protocol blocking, DNS mismatch, or downstream browser configuration before you wire proxies into automation scripts or multi-profile browsers.
+Running a quick CLI check before pasting credentials into fingerprint browsers or automation scripts immediately separates credential typos, character-encoding bugs, protocol resets, and browser plugin conflicts.
+
+![AnBoLink Batch SOCKS5 Proxy Checker web tool](/images/en-socks5-test.png)
+
+*Use `proxy-check-cli` in the terminal for local or CI checks, or AnBoLink's online SOCKS5 tester directly in a browser*
 
 ## Installation & Quick Run
 
-Clone the repository and run directly with Node.js:
+Clone and execute directly with Node.js (zero external npm runtime dependencies):
 
 ```bash
 git clone https://github.com/anbolink/proxy-check-cli.git
@@ -19,7 +23,7 @@ cd proxy-check-cli
 node ./bin/proxy-check.mjs --proxy socks5://user:pass@198.51.100.10:1080
 ```
 
-Or install globally from the local directory:
+Or install globally from the cloned directory:
 
 ```bash
 npm install -g .
@@ -31,31 +35,44 @@ proxy-check --proxy http://user:pass@198.51.100.10:8080 --direct
 | Format | Example | Notes |
 |---|---|---|
 | SOCKS5 URL | `socks5://user:pass@203.0.113.5:1080` | Username/password optional |
-| SOCKS5h URL | `socks5h://user:pass@proxy.example:1080` | Forces domain resolution at the proxy (`ATYP 0x03`) |
+| SOCKS5h URL | `socks5h://user:pass@proxy.example:1080` | Enforces proxy-side DNS resolution (`ATYP 0x03`) |
 | HTTP CONNECT URL | `http://user:pass@203.0.113.5:8080` | Uses HTTP `CONNECT` + `Proxy-Authorization: Basic` |
-| Colon-delimited | `203.0.113.5:1080:user:pass` | Protocol defaults to `--type` (`socks5` or `http`) |
-| IPv6 literal | `[::1]:1080:user:pass` | Supports bracketed IPv6 hosts |
+| Colon-delimited | `203.0.113.5:1080:user:pass` | Protocol falls back to `--type` (`socks5` or `http`) |
+| IPv6 literal | `[2001:db8::1]:1080:user:pass` | Supports bracketed IPv6 hosts and colons inside passwords |
 
-::: tip Credential Safety
-Passwords are always masked as `***` in console tables and `--json` output so terminal logs can be shared safely when troubleshooting.
+::: tip Automatic Credential Masking
+Plaintext passwords are always masked as `***` (e.g., `socks5://alice:***@198.51.100.10:1080`) across both table output and `--json` payloads so logs can be shared safely.
 :::
 
-## Common Workflows
+## Core Workflows & Sample Output
 
-### 1. Compare proxy exit against direct network (`--direct`)
+### 1. Compare protocols against a direct baseline (`--direct`)
 
 ```bash
-proxy-check --proxy socks5://user:pass@198.51.100.10:1080 --direct
+proxy-check \
+  -p socks5://alice:secret@198.51.100.10:1080 \
+  -p http://alice:secret@198.51.100.10:8080 \
+  --direct
 ```
 
-This runs a direct local DNS lookup (`dns.lookup`) plus a direct exit check alongside the proxied request so you can immediately verify whether the exit IP, country, and ASN actually changed.
-
-### 2. Batch check a proxy list (`--file`)
-
-Create `proxies.txt`:
+Sample output:
 
 ```text
-# Lines starting with # are skipped
+STATUS  PROXY                                     LATENCY  EXIT IP        COUNTRY  ASN / ISP              DETAIL
+------  ----------------------------------------  -------  -------------  -------  ---------------------  ---------------
+OK      direct (no proxy)                         180ms    203.0.113.2    SG       AS12345 Example ISP    handshake 12ms
+OK      socks5://alice:***@198.51.100.10:1080     412ms    198.51.100.10  US       AS7922 Comcast Cable   handshake 118ms
+OK      http://alice:***@198.51.100.10:8080       438ms    198.51.100.10  US       AS7922 Comcast Cable   handshake 124ms
+
+Local DNS (ipwho.is): 104.26.10.1
+Summary: 3 passed, 0 failed (3 total)
+```
+
+### 2. Batch check from a file (`--file`)
+
+Create `proxies.txt` (blank lines and `#` comments are ignored):
+
+```text
 socks5://alice:secret@198.51.100.10:1080
 http://alice:secret@198.51.100.10:8080
 203.0.113.20:1080:bob:pass123
@@ -67,27 +84,38 @@ Run with concurrency control:
 proxy-check --file proxies.txt --type socks5 --concurrency 5 --timeout 8000
 ```
 
-### 3. Test raw tunnel reachability without external IP APIs (`--target`)
-
-When debugging private networks or when third-party geo-IP APIs are rate-limited, test TCP + proxy handshake to a specific target host and port:
+### 3. Raw target reachability without external IP APIs (`--target`)
 
 ```bash
 proxy-check --proxy http://user:pass@198.51.100.10:8080 --target example.com:443
 ```
 
-### 4. JSON output for CI or scripts (`--json`)
+### 4. Machine-readable JSON & CI exit codes (`--json`)
 
 ```bash
 proxy-check --file proxies.txt --json
 ```
 
-The CLI exits with status `0` when all targets succeed and `1` if any check fails.
+Outputs `summary` (`total`, `passed`, `failed`) plus per-proxy `tcpMs`, `handshakeMs`, `totalMs`, `ip`, `asn`, `isp`, and `error`. Exits `0` if all checks pass and `1` if any check fails.
 
-## Browser Counterparts
+## Options Reference
 
-If you want to inspect WebRTC behavior or check proxies directly in a browser, pair the CLI with the free diagnostics at [anbolink.com/tools](https://www.anbolink.com/tools):
+| Option | Description | Default |
+|---|---|---|
+| `-p, --proxy <spec>` | Proxy specification (repeatable) | — |
+| `-f, --file <path>` | Read proxy list from file | — |
+| `-t, --type <proto>` | Default protocol for `host:port[:user:pass]` (`socks5` \| `http`) | `socks5` |
+| `--target <host:port>` | Test raw tunnel reachability only (skip external JSON probe) | — |
+| `--endpoint <url>` | Custom IP/ASN JSON endpoint | `https://ipwho.is/` |
+| `--direct` | Include a direct baseline check & local DNS lookup | `false` |
+| `--timeout <ms>` | Per-proxy timeout in ms (min 100) | `8000` |
+| `-c, --concurrency <n>` | Maximum concurrent checks (1–100) | `5` |
+| `--json` | Emit structured JSON output | `false` |
 
-- [SOCKS5 Proxy Test](https://www.anbolink.com/tools/socks5-proxy-test)
-- [HTTP Proxy Test](https://www.anbolink.com/tools/http-proxy-test)
-- [DNS Leak Test](https://www.anbolink.com/tools/dns-leak)
-- [ASN Lookup](https://www.anbolink.com/tools/asn-lookup)
+## FAQ
+
+**1. Does `proxy-check-cli` obey system `HTTP_PROXY` environment variables?**
+No. It opens raw sockets directly via `node:net` and `node:tls` to the proxy address you specify, ensuring global system proxy settings or browser plugins do not skew test results.
+
+**2. Can `proxy-check-cli` replace WebRTC or browser DNS leak tests?**
+No. Use the CLI to validate proxy handshakes and exit IPs, and pair it with [DNS Leak Test](https://www.anbolink.com/tools/dns-leak) and [WebRTC Leak Test](https://www.anbolink.com/tools/webrtc-leak) to inspect browser-level exposure.

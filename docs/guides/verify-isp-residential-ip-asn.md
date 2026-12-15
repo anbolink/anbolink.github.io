@@ -1,38 +1,66 @@
 ---
 title: How to Verify ISP Residential IP vs Datacenter IP Using ASN
-description: Use Autonomous System Numbers (ASN), WHOIS organization fields, and reverse DNS to tell apart ISP residential IPs and hosting/datacenter ranges.
+description: Use Autonomous System Numbers (ASN), RDAP/WHOIS records, reverse DNS, and a three-layer evidence model to distinguish ISP residential IPs from hosting ranges.
 ---
 
 # How to Verify ISP Residential IP vs Datacenter IP Using ASN
 
-Labels on a proxy dashboard do not always match how target websites classify an IP address. Whether you are auditing a **Dedicated IP** or a **HTTP/SOCKS5 proxy**, you can verify the network classification yourself in under a minute using **ASN (Autonomous System Number)** and routing metadata.
+Product labels on a provider's website only tell you what is advertised; external websites classify your exit traffic using public BGP routing ownership, **ASN (Autonomous System Number)** records, and IP intelligence feeds.
 
-## 1. Check What the Network Sees (CLI or Browser)
+In less than a minute, you can audit any **Dedicated IP** or **HTTP/SOCKS5 proxy** address yourself.
 
-With `proxy-check-cli`:
+![AnBoLink Bulk IP to ASN lookup tool interface](/images/en-asn-lookup.png)
+
+*AnBoLink Bulk ASN Lookup inspects BGP prefixes, ASN numbers, and organization names across up to 100 IPv4/IPv6 addresses*
+
+## Understanding ASN Ownership
+
+Think of an **ASN (Autonomous System Number)** as a network's public registration ID. Every routable IP block on the internet is announced via BGP under an ASN owned by a carrier, cloud provider, university, or enterprise. IP databases start with that ASN ownership—combined with prefix allocation and reverse DNS patterns—to assign labels like `Residential`, `ISP`, or `Hosting`.
+
+## One-Minute Self-Audit (CLI & Browser)
+
+### Via `proxy-check-cli` or `curl`
+Run a live probe through your proxy to inspect `EXIT IP` and `ASN / ISP` directly in the terminal:
 
 ```bash
-node ./bin/proxy-check.mjs --proxy socks5://user:pass@proxy-host:1080 --direct
+node ./bin/proxy-check.mjs --proxy socks5://user:pass@198.51.100.10:1080 --direct
 ```
 
-Look at the `ASN / ISP` column in the output, or inspect any IP directly with [anbolink.com/tools/asn-lookup](https://www.anbolink.com/tools/asn-lookup) and [anbolink.com/tools/who-am-i](https://www.anbolink.com/tools/who-am-i).
+Or on an active client/gateway connection:
 
-## 2. Three Signals That Distinguish IP Types
+```bash
+curl https://www.anbolink.com/ip
+```
+
+### Via Browser Tools
+Paste one or more exit IPs into [ASN Lookup](https://www.anbolink.com/tools/asn-lookup) or [IP Lookup](https://www.anbolink.com/tools/ip-lookup) and check three fields: **ASN**, **Organization / ISP**, and **Usage Type**.
+
+## Three Signals Separating ISP Residential vs Datacenter IPs
 
 | Signal | Typical ISP Residential IP | Typical Datacenter / Hosting IP |
 |---|---|---|
-| **ASN Organization** | Consumer broadband telecom or mobile carrier (e.g., Comcast, NTT, Deutsche Telekom) | Cloud or VPS provider (e.g., AWS, Hetzner, DigitalOcean, OVH) |
-| **Usage / Route Type** | Registered under consumer ISP / business broadband allocations (`isp`) | Registered under `hosting` / colocation allocations |
-| **Reverse DNS (PTR)** | Often reflects subscriber region or dynamic/static broadband pool naming | Often contains `compute`, `cloud`, `vps`, or datacenter rack identifiers |
+| **ASN Organization** | Consumer broadband or mobile carrier (e.g., Comcast, NTT, Deutsche Telekom) | Cloud or VPS provider (e.g., AWS, Hetzner, DigitalOcean, OVH) |
+| **Database Usage Label** | `ISP`, `Residential` | `Hosting`, `Data Center`, `IDC` |
+| **Reverse DNS (PTR)** | Often contains regional broadband pool or carrier abbreviations | Often contains `cloud`, `compute`, `vps`, `server`, or rack tags |
 
-## 3. Common Edge Cases to Watch For
+## What to Do When Two IP Lookup Databases Disagree
 
-- **ISP-announced ranges vs dual-use ASNs**: Some regional carriers operate both broadband and cloud subsidiaries under separate ASNs (or distinct `/24` prefixes inside one ASN). Always inspect both the **ASN** and the specific **prefix / WHOIS `netname`**, not just the country flag.
-- **Geo-IP database lag**: City-level coordinates in public geo-IP feeds can lag behind actual routing changes by weeks. Focus on **ASN ownership + country + BGP prefix** rather than street/city-level guesses.
-- **Dedicated vs Shared IP**: ASN lookup tells you *who operates the network*, not whether other users share the same address. If session consistency matters, confirm whether the IP is a single-tenant **Dedicated IP** rather than a shared or rotating pool.
+It is common to see one lookup site label an IP `Residential` while another labels it `Hosting` or `Business`. Never cherry-pick the label you prefer—keep three separate layers of evidence:
 
-## Quick Verification Links
+1. **Layer 1 — Network registration (RDAP / WHOIS)**: Query the regional internet registry (ARIN, RIPE, APNIC) for the exact prefix and `netname`. Registry data confirms who holds the IP block, though it cannot prove whether one specific IP sits in a household router.
+2. **Layer 2 — IP database classification**: Check at least two independent databases for the exact same address. First confirm both tools checked the **same IP family** (if one checked IPv4 and the other checked IPv6, you are comparing two different addresses). If labels genuinely conflict for the same IP, log it honestly as disputed.
+3. **Layer 3 — Application behavior**: Even if multiple public feeds show `Residential` or `ISP`, an individual website can apply its own proprietary scoring or rules—and conversely, you cannot reverse-engineer which database an app uses purely from its response.
 
-- [ASN Lookup Tool](https://www.anbolink.com/tools/asn-lookup) — Check ASN owner, prefix, and network classification
-- [Who Am I](https://www.anbolink.com/tools/who-am-i) — Inspect live exit IP and request headers
-- [Dedicated & ISP Residential IP](https://www.anbolink.com/residential-ip) — Overview of single-tenant dedicated IP options on AnBoLink
+## Three Common Misconceptions
+
+- **Carrier ASN = Dedicated exclusivity**: False. ASN ownership says nothing about how many users share an address. Check plan specs to confirm single-tenant **Dedicated IP** exclusivity ([Dedicated Native & ISP Residential IPs](/products/dedicated-residential-ip)).
+- **Residential classification = faster or CAPTCHA-free**: False. Speed depends on routing and distance; every platform controls its own verification rules.
+- **City geo-IP mismatch = fake IP**: Public geo-IP city coordinates frequently lag weeks behind BGP prefix updates. Prioritize **ASN organization + country + prefix** over city-level pins.
+
+## FAQ
+
+**1. Why can a telecom carrier's IP appear as `Business` or `Hosting` in some lookups?**
+Large carriers often operate broadband consumer networks alongside enterprise transit and cloud subsidiaries under distinct ASNs or separated `/24` prefixes inside one ASN. Inspect the specific prefix and `netname`, not just the parent company brand.
+
+**2. Can I pick between Residential and ISP residential options on AnBoLink?**
+Yes—on [anbolink.com/residential-ip](https://www.anbolink.com/residential-ip), selecting a region displays whichever network types (Native, Residential, or ISP residential) are currently stocked there.

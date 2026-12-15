@@ -1,31 +1,55 @@
 ---
 title: Architecture & Access Mode Selection Overview
-description: Compare AnBoLink's four IP and connectivity options—Shared IP Data Plans, Dedicated Native/Residential/ISP IPs, HTTP/SOCKS5 Proxies, and Linux Network Gateways.
+description: Compare AnBoLink's four IP and connectivity access modes—Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, and Linux Network Gateways.
 ---
 
 # Architecture & Access Mode Selection Overview
 
-AnBoLink organizes connectivity into four distinct **access modes**, each with its own billing quota and client integration model. Understanding how they differ helps you choose the right architecture instead of forcing one mode to fit every workload.
+AnBoLink separates network access into four distinct **access modes** rather than forcing one generic connection model across every workload: **Shared IP Data Plans**, **Dedicated Native & ISP Residential IPs**, **HTTP / SOCKS5 Proxy Access**, and **Linux Network Gateways**.
+
+Choosing the right mode up front prevents paying for capabilities you do not need or forcing a single-IP plan into a multi-region workflow.
+
+![AnBoLink official homepage showing the four access modes and multi-device overview](/images/en-home.png)
+
+*AnBoLink homepage overview covering multi-device Shared IP access, Dedicated Residential/ISP IPs, HTTP/SOCKS5 proxies, and Linux Network Gateways*
 
 ## Side-by-Side Comparison
 
-| Access Mode | IP Isolation | How You Connect | Best Suited For | Official Page |
+| Dimension | Shared IP Data Plan | Dedicated Native / Residential / ISP Residential IP | HTTP / SOCKS5 Proxy | Linux Network Gateway |
 |---|---|---|---|---|
-| **Shared IP Data Plan** | Shared IP pool | AnBoLink client (Windows / macOS / Android / Linux) or subscription URL | Daily multi-device connectivity across laptops, desktops, and phones | [anbolink.com/pricing](https://www.anbolink.com/pricing) |
-| **Dedicated Native / Residential / ISP Residential IP** | Single-tenant **Dedicated IP** | Dedicated subscription URL (plus HTTP/SOCKS5 credentials where enabled) | Consistent single-IP identity, dedicated exit location, and AI-optimized routes | [anbolink.com/residential-ip](https://www.anbolink.com/residential-ip) |
-| **HTTP / SOCKS5 Proxy** | Single-tenant **Dedicated IP** | `host:port:user:pass` or source IP allowlist (no VPN app required) | Fingerprint browsers, automated scripts, and per-profile routing | [anbolink.com/proxy-ip](https://www.anbolink.com/proxy-ip) |
-| **Linux Network Gateway** | Gateway host outbound | One-command install on Debian / Ubuntu (`amd64` / `arm64`) | Routing an entire LAN subnet or headless Linux server cluster | [anbolink.com/gateway](https://www.anbolink.com/gateway) |
+| **IP Exclusivity** | Shared exit pool across users | Single-tenant **Dedicated IP** | Single-tenant **Dedicated IP** | Single gateway exit for the host/LAN |
+| **Region Switching** | Switch countries anytime | Bound to one purchased region | Bound to one purchased region | Bound to one purchased region |
+| **Connection Method** | Official clients + third-party subscription URLs | Official clients + dedicated subscription URL (proxy creds where enabled) | `host:port:user:pass` or source IP allowlist | One-command root setup on Debian / Ubuntu |
+| **Protocol / Scope** | Client routing modes (app-level & TUN) | Client routing modes / subscription link | **TCP-only** (`HTTP CONNECT` & `SOCKS5 TCP`, no UDP) | All default-gateway traffic from pointed devices |
+| **IP Allowlist Suitability** | Not practical (address is shared) | Suitable (if target system accepts the IP) | Suitable (per-profile single IP isolation) | Suitable for shared team office exits |
+| **Traffic Metering** | Independent Shared IP balance | Metered independently per Dedicated IP | Metered independently per proxy resource | Metered independently per gateway |
+| **Official Page** | [Pricing](https://www.anbolink.com/pricing) | [Dedicated IP](https://www.anbolink.com/residential-ip) | [Proxy Access](https://www.anbolink.com/proxy-ip) | [Network Gateway](https://www.anbolink.com/gateway) |
 
-## Key Architectural Rules Across All Modes
+## Four Account-Wide Rules
 
-- **Independent traffic balances**: Data quotas for Shared IP plans, Dedicated IPs, HTTP/SOCKS5 proxies, and Network gateways are tracked separately and do not merge into one shared pool.
-- **One account, unlimited devices**: Client and subscription-based plans do not restrict device count under your account.
-- **No rotating residential scraping pools**: Dedicated IPs and HTTP/SOCKS5 proxy packages are single-tenant fixed addresses—renewing extends the same IP, and grace periods let you retain an address briefly after expiry.
-- **AI-optimized routes**: Selected residential/ISP exit nodes are packaged for AI workflows. Each AI platform's access policy is determined by that platform; AnBoLink does not guarantee platform-specific availability.
+1. **Independent traffic balances**: Data quotas for Shared IP plans, Dedicated IPs, HTTP/SOCKS5 proxies, and Network gateways never merge or draw from one another.
+2. **One account, unlimited devices**: Client and subscription access does not restrict how many desktops, laptops, or phones you sign in on (Windows, macOS, Android, Linux, plus supported third-party clients).
+3. **No rotating residential scraping pools**: Dedicated IPs and HTTP/SOCKS5 proxy packages are single-tenant fixed addresses; renewing within the valid term or grace window retains the exact same IP.
+4. **AI-optimized routes policy**: Selected residential and ISP residential exits are packaged for AI workflows. Each AI platform determines its own access and security policies; AnBoLink does not guarantee availability on any specific AI platform. Always follow each platform's terms of service.
 
-## Choosing Quickly
+## Quick Selection Guide
 
-1. **Need general multi-device access with easy region switching?** Start with a [Shared IP Data Plan](/products/shared-data-plans) (new accounts receive a one-time **10 GB** trial valid for 1 month upon registration).
-2. **Need one fixed exit address that nobody else shares?** Choose a [Dedicated Native or ISP Residential IP](/products/dedicated-residential-ip).
-3. **Configuring anti-detect browsers or Python/Node scripts without a system VPN?** Use [HTTP / SOCKS5 Proxy Access](/products/http-socks5-proxy).
-4. **Want LAN devices or servers to route transparently without per-device apps?** Deploy the [Linux Network Gateway](/products/linux-network-gateway).
+- **Everyday browsing across multiple countries**: Start with a [Shared IP Data Plan](/products/shared-data-plans). New accounts get a one-time **10 GB** free trial valid for **1 month**.
+- **Consistent login location, server allowlists, or ISP residential attributes**: Pick a [Dedicated Native or ISP Residential IP](/products/dedicated-residential-ip) so nobody else shares your exit address.
+- **Anti-detect browsers, automation scripts, or isolated tool sessions without a local VPN app**: Choose [HTTP / SOCKS5 Proxy Access](/products/http-socks5-proxy).
+- **Devices that cannot install client apps, or an office LAN sharing one exit**: Deploy a [Linux Network Gateway](/products/linux-network-gateway) on Debian or Ubuntu.
+
+## Companion Open-Source & Browser Diagnostics
+
+Pair your setup with terminal batch testing via [`proxy-check-cli`](/cli/getting-started) and free online checks at [anbolink.com/tools](https://www.anbolink.com/tools) (see [Online Browser-Based Network Tools](/tools)).
+
+## FAQ
+
+**1. Can Shared IP plans and multiple Dedicated IPs coexist on the same account?**
+Yes. One account can hold Shared IP plans, multiple Dedicated IPs across different regions, HTTP/SOCKS5 proxy resources, and Linux Network Gateways simultaneously, each displaying its own subscription or credentials and remaining data balance.
+
+**2. Can I change the country of a Dedicated IP or Network Gateway after purchase?**
+No. Dedicated IPs, HTTP/SOCKS5 proxies, and Network gateways are provisioned against a single region and remain bound to that region. Use a Shared IP Data Plan when you need to switch countries frequently.
+
+**3. Does every Dedicated IP automatically include HTTP/SOCKS5 proxy credentials?**
+Proxy services are rolled out node by node. Where enabled on a Dedicated IP node, your subscription page displays HTTP/SOCKS5 credentials alongside the subscription URL; otherwise, the Dedicated IP remains usable through clients and subscription links. If you strictly need credential-based proxy access, purchase directly under the proxy category.

@@ -1,30 +1,65 @@
 ---
 title: Shared IP Data Plans
-description: Multi-device Shared IP data plans on AnBoLink across Windows, macOS, Android, Linux, and compatible third-party subscription clients.
+description: Guide to AnBoLink Shared IP Data Plans across Windows, macOS, Android, Linux, Chrome extension, third-party subscriptions, pending activation, and queued plans.
 ---
 
 # Shared IP Data Plans
 
-**Shared IP Data Plans** are designed for everyday multi-device connectivity when you want flexible region switching across multiple countries without pinning a single dedicated address.
+**Shared IP Data Plans** provide flexible, multi-device connectivity when you want to switch between regions freely without pinning a single dedicated address. Many customers share the same pool of exit nodes, so the visible public IP can vary across regions and sessions.
 
-## Supported Platforms & Clients
+![AnBoLink Pricing & Data Plans page showing Shared IP tiers and navigation to Dedicated, Proxy, and Gateway plans](/images/en-pricing.png)
 
-- **Official desktop & mobile clients**: Windows, macOS, Android, and Linux ([anbolink.com/download](https://www.anbolink.com/download)).
-- **Browser extension**: Chrome extension paired with the local native host for browser-level proxy routing.
-- **Third-party subscription import**: Every active data plan provides a subscription URL that can be imported into **Clash / Mihomo**, **sing-box**, or **Shadowrocket**.
+*AnBoLink Data Plans page displaying Shared IP billing cycles, the 10 GB sign-up trial, and dedicated access tabs*
 
-One account has **no device limit**—you can sign in across your desktop, laptop, and mobile devices under the same account.
+## Supported Clients & Third-Party Ecosystem
 
-## Trial, Activation & Queued Plans
+One account supports **unlimited devices** simultaneously drawing on the active plan's balance:
 
-- **Registration trial**: New accounts receive a one-time **10 GB** free data allowance upon sign-up, valid for **1 month**.
-- **Manual activation (`pending` state)**: Purchased plans start in a pending state so validity days begin only when you click activate in your account dashboard.
-- **Automatic queuing (`queued` state)**: If you purchase an additional non-stackable Shared IP plan while one is already active, the new plan queues automatically and activates once the prior plan expires or exhausts its total data.
-- **Separate quotas**: Shared IP data allowances are tracked independently from Dedicated IP, HTTP/SOCKS5 proxy, and Network gateway balances.
+- **Official clients**: Native apps for **Windows**, **macOS**, **Android**, and **Linux** ([anbolink.com/download](https://www.anbolink.com/download)), featuring app-level smart routing and TUN mode for programs that ignore system proxy variables.
+- **Browser extension**: Chrome extension paired with the local native host to route browser traffic independently.
+- **Third-party subscription import**: Active Shared IP plans expose standard subscription URLs compatible with **Clash / Mihomo**, **sing-box**, and **Shadowrocket**.
 
-## Verifying Your Active Shared Exit
+## Registration Trial, Pending Activation & Queuing Rules
 
-Once connected, verify your visible exit IP, ASN, and DNS routing with:
-- [Who Am I](https://www.anbolink.com/tools/who-am-i)
-- [DNS Leak Test](https://www.anbolink.com/tools/dns-leak)
-- [AnBoLink Pricing & Data Plans](https://www.anbolink.com/pricing)
+### 1. One-time 10 GB registration trial
+New accounts receive **10 GB** of free Shared IP data once upon registration, valid for **1 month**. Test your client setup and local routing before committing to a longer cycle or a single-region Dedicated IP.
+
+### 2. Manual activation (`pending` state)
+Newly purchased plans—or data claimed from your invite traffic balance—do not immediately burn validity days at checkout. They enter a `pending` state until you click **Activate** in your account dashboard, allowing you to stage renewals ahead of time.
+
+### 3. Automatic queuing (`queued` state)
+If you buy another non-stackable Shared IP plan while a paid Shared IP plan is already active, the new plan enters a `queued` state automatically:
+- It activates automatically when the current Shared IP plan expires, exhausts its total data limit, or is canceled/invalidated.
+- Monthly-reset plans whose current month's quota runs out early do **not** yield early—either wait for the monthly reset or purchase a top-up data pack.
+- Dedicated IPs, HTTP/SOCKS5 proxies, and Network gateways do not enter the Shared IP queue.
+
+## Shared IP vs Dedicated IP: Quick Decision Table
+
+| Requirement | Recommended Choice | Why |
+|---|---|---|
+| Everyday browsing and viewing sites across regions | Shared IP Data Plan | No fixed address needed; switch regions freely |
+| Switching between multiple countries every few days | Shared IP Data Plan | Dedicated IPs are locked to one purchased region |
+| Registering an address on a server or admin allowlist | [Dedicated IP](/products/dedicated-residential-ip) | Shared exits change and are shared with other customers |
+| Accounts sensitive to frequent login-location changes | [Dedicated IP](/products/dedicated-residential-ip) | Single-tenant IP isolates your traffic from neighbors |
+| Per-profile isolation in fingerprint browsers or scripts | [HTTP / SOCKS5 Proxy](/products/http-socks5-proxy) | Direct credentials with no system VPN client required |
+
+## Verifying Your Connection
+
+Once connected, verify your active exit IP and DNS routing:
+- Open [Who Am I](https://www.anbolink.com/tools/who-am-i)
+- Run [DNS Leak Test](https://www.anbolink.com/tools/dns-leak)
+- Or run `curl https://www.anbolink.com/ip` from a terminal.
+
+## FAQ
+
+**1. Can Shared IP data be spent on Dedicated IP or HTTP/SOCKS5 proxy connections?**
+No. Shared IP, Dedicated IP, HTTP/SOCKS5 proxy, and Network gateway balances are completely separate.
+
+**2. Is there a limit on concurrent laptops or phones under one account?**
+No. One account allows unlimited devices; all connected devices share the active plan's traffic allowance.
+
+**3. Why does my newly purchased second Shared IP plan show as "Queued" without a subscription URL?**
+Because another paid Shared IP plan is currently active. Once the active plan expires or finishes its total quota, the queued plan activates automatically and exposes its subscription URL.
+
+**4. What happens if I run out of monthly data mid-cycle on an active Shared IP plan?**
+You can buy a one-time data top-up pack from the account dashboard without replacing your main subscription.

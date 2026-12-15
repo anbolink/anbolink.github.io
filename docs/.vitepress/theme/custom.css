@@ -16,14 +16,34 @@
   border-radius: 6px;
 }
 
-.VPButton.brand {
-  border-radius: 8px;
-}
-
+.VPButton.brand,
 .VPButton.alt {
   border-radius: 8px;
 }
 
 .VPFeature {
   border-radius: 12px;
+}
+
+.vp-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.25rem auto 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.dark .vp-doc img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.vp-doc p:has(> img) + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-2);
+  margin-top: -0.25rem;
+  margin-bottom: 1.25rem;
 }
