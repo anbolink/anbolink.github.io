@@ -1,17 +1,17 @@
 ---
 title: Architecture & Access Mode Selection Overview
-description: Compare AnBoLink's four IP and connectivity access modes—Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, and Linux Network Gateways.
+description: Compare AnboVPN's four IP and connectivity access modes—Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, and Linux Network Gateways.
 ---
 
 # Architecture & Access Mode Selection Overview
 
-AnBoLink separates network access into four distinct **access modes** rather than forcing one generic connection model across every workload: **Shared IP Data Plans**, **Dedicated Native & ISP Residential IPs**, **HTTP / SOCKS5 Proxy Access**, and **Linux Network Gateways**.
+AnboVPN separates network access into four distinct **access modes** rather than forcing one generic connection model across every workload: **Shared IP Data Plans**, **Dedicated Native & ISP Residential IPs**, **HTTP / SOCKS5 Proxy Access**, and **Linux Network Gateways**.
 
 Choosing the right mode up front prevents paying for capabilities you do not need or forcing a single-IP plan into a multi-region workflow.
 
-![AnBoLink official homepage showing the four access modes and multi-device overview](/images/en-home.png)
+![AnboVPN official homepage showing the four access modes and multi-device overview](/images/en-home.png)
 
-*AnBoLink homepage overview covering multi-device Shared IP access, Dedicated Residential/ISP IPs, HTTP/SOCKS5 proxies, and Linux Network Gateways*
+*AnboVPN homepage overview covering multi-device Shared IP access, Dedicated Residential/ISP IPs, HTTP/SOCKS5 proxies, and Linux Network Gateways*
 
 ## Side-by-Side Comparison
 
@@ -30,7 +30,7 @@ Choosing the right mode up front prevents paying for capabilities you do not nee
 1. **Independent traffic balances**: Data quotas for Shared IP plans, Dedicated IPs, HTTP/SOCKS5 proxies, and Network gateways never merge or draw from one another.
 2. **One account, unlimited devices**: Client and subscription access does not restrict how many desktops, laptops, or phones you sign in on (Windows, macOS, Android, Linux, plus supported third-party clients).
 3. **No rotating residential scraping pools**: Dedicated IPs and HTTP/SOCKS5 proxy packages are single-tenant fixed addresses; renewing within the valid term or grace window retains the exact same IP.
-4. **AI-optimized routes policy**: Selected residential and ISP residential exits are packaged for AI workflows. Each AI platform determines its own access and security policies; AnBoLink does not guarantee availability on any specific AI platform. Always follow each platform's terms of service.
+4. **AI-optimized routes policy**: Selected residential and ISP residential exits are packaged for AI workflows. Each AI platform determines its own access and security policies; AnboVPN does not guarantee availability on any specific AI platform. Always follow each platform's terms of service.
 
 ## Quick Selection Guide
 

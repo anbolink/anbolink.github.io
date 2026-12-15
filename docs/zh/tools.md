@@ -1,19 +1,19 @@
 ---
 title: 在线网络检测工具总览
-description: AnBoLink 提供的免费浏览器在线网络检测工具目录，配合 proxy-check-cli 完整覆盖出口 IP、ASN 归属、DNS 泄漏、WebRTC 泄漏与代理批测场景。
+description: 安泊 VPN 提供的免费浏览器在线网络检测工具目录，配合 proxy-check-cli 完整覆盖出口 IP、ASN 归属、DNS 泄漏、WebRTC 泄漏与代理批测场景。
 ---
 
 # 在线浏览器网络检测工具
 
 开源命令行工具 [`proxy-check-cli`](/zh/cli/getting-started) 适合终端批量检测代理可用性与脚本集成；而需要检查 **真实浏览器环境特征**（例如 WebRTC 是否暴露内网/真实 IP、DNS 实际由哪家解析器查询、当前请求头与 ASN 属性）时，直接搭配 [anbolink.com/zh/tools](https://www.anbolink.com/zh/tools) 上的免费浏览器工具效率更高。
 
-![AnBoLink 在线网络工具箱总览页面（出口 IP 已做脱敏示意）](/images/zh-tools.png)
+![安泊 VPN 在线网络工具箱总览页面（出口 IP 已做脱敏示意）](/images/zh-tools.png)
 
-*AnBoLink 在线网络工具箱：覆盖代理批测、ASN 批量核对、DNS 与 WebRTC 泄漏检测以及 AI 支持地区排查*
+*安泊 VPN 在线网络工具箱：覆盖代理批测、ASN 批量核对、DNS 与 WebRTC 泄漏检测以及 AI 支持地区排查*
 
 ## CLI 与浏览器工具怎么分工配合？
 
-| 排查需求 | 优先用 `proxy-check-cli`（终端） | 优先用 AnBoLink 在线工具（浏览器） |
+| 排查需求 | 优先用 `proxy-check-cli`（终端） | 优先用 安泊 VPN 在线工具（浏览器） |
 |---|---|---|
 | 批量验活几十条 HTTP/SOCKS5 代理 | **推荐**：支持 `--file` 并发与 JSON 输出 | 支持单批最多 20 条快速在线测试 |
 | 核对浏览器指纹环境是否泄漏真实 IP | 不适用（无浏览器内核环境） | **推荐**：[WebRTC 泄漏检测](https://www.anbolink.com/zh/tools/webrtc-leak) |

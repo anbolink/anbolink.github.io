@@ -7,7 +7,7 @@ description: 深入拆解 proxy-check-cli 实现的 SOCKS5（RFC 1928 / RFC 1929
 
 看懂代理在真正建立加密隧道前交换了哪几帧数据，就能在几秒钟内分清到底是「账号密码错」「端口与协议不匹配」「中间网络链路拦截」还是「目标服务自身拒绝连接」。
 
-![AnBoLink 代理 IP 接入与 HTTP/SOCKS5/cURL 凭据格式](/images/zh-proxy-ip.png)
+![安泊 VPN 代理 IP 接入与 HTTP/SOCKS5/cURL 凭据格式](/images/zh-proxy-ip.png)
 
 *HTTP 与 SOCKS5 代理可共用同一套账户凭据与独享出口，核心差异发生在建隧道前的握手协议层*
 

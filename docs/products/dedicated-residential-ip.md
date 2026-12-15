@@ -1,6 +1,6 @@
 ---
 title: Dedicated Native, Residential & ISP Residential IPs
-description: In-depth guide to AnBoLink Dedicated IP, Native IP, Residential IP, and ISP residential IP plans—allowlist safety, ASN checks, AI-optimized routes boundaries, and renewals.
+description: In-depth guide to AnboVPN Dedicated IP, Native IP, Residential IP, and ISP residential IP plans—allowlist safety, ASN checks, AI-optimized routes boundaries, and renewals.
 ---
 
 # Dedicated Native, Residential & ISP Residential IPs
@@ -9,9 +9,9 @@ When a remote allowlist, team dashboard, or AI workflow requires an exit address
 
 In short: **a Shared IP swaps addresses as you switch nodes; a Dedicated IP reserves one fixed address exclusively for your account.**
 
-![AnBoLink Dedicated IP product page highlighting Native IP, Residential IP, and ISP residential IP choices](/images/en-residential-ip.png)
+![AnboVPN Dedicated IP product page highlighting Native IP, Residential IP, and ISP residential IP choices](/images/en-residential-ip.png)
 
-*AnBoLink Dedicated IP product page: pick a network type, region, and billing cycle for a single-tenant address*
+*AnboVPN Dedicated IP product page: pick a network type, region, and billing cycle for a single-tenant address*
 
 ## Clarifying Key Terms: Dedicated, Native, Residential & ISP
 
@@ -22,14 +22,14 @@ In short: **a Shared IP swaps addresses as you switch nodes; a Dedicated IP rese
 | **Residential IP** | Database Classification | Classified in IP intelligence feeds under consumer residential networks rather than public cloud hosting |
 | **ISP Residential IP** | Carrier Registration | Registered directly under a consumer/fixed-line internet service provider (ISP) ASN (`ISP` / `Residential` usage type) |
 
-> **Note on terminology**: There is no single industry-wide standard separating "residential" from "ISP residential". On AnBoLink, both appear as selectable network types per region on the [Dedicated IP page](https://www.anbolink.com/residential-ip)—regions offering multiple types let you choose, while regions stocking one type display only that option.
+> **Note on terminology**: There is no single industry-wide standard separating "residential" from "ISP residential". On AnboVPN, both appear as selectable network types per region on the [Dedicated IP page](https://www.anbolink.com/residential-ip)—regions offering multiple types let you choose, while regions stocking one type display only that option.
 
 ## Four Realities to Know Before Buying
 
 1. **Not anonymity**: Websites see one address belonging exclusively to you, which over time is easier to link to one user than a crowded shared pool. A Dedicated IP solves stability and isolation from other users, not anonymity.
-2. **Not a speed guarantee**: Throughput and latency depend on physical distance, peering, and your local ISP. AnBoLink does not publish or promise speed, latency, or uptime numbers.
+2. **Not a speed guarantee**: Throughput and latency depend on physical distance, peering, and your local ISP. AnboVPN does not publish or promise speed, latency, or uptime numbers.
 3. **Not an automatic pass**: No IP type prevents CAPTCHAs or blocks across every website. Every service sets and updates its own rules independently.
-4. **AI-optimized routes are not a separate product**: AnBoLink packages selected residential and ISP residential Dedicated IP and proxy plans for AI workflows. Each AI platform determines its own access policy, so availability on any specific AI platform is not guaranteed, and AnBoLink does not provide AI accounts or models. Always follow each platform's terms of service.
+4. **AI-optimized routes are not a separate product**: AnboVPN packages selected residential and ISP residential Dedicated IP and proxy plans for AI workflows. Each AI platform determines its own access policy, so availability on any specific AI platform is not guaranteed, and AnboVPN does not provide AI accounts or models. Always follow each platform's terms of service.
 
 ## How to Verify Your Dedicated IP Yourself
 
@@ -56,7 +56,7 @@ Then paste the returned IP into [ASN Lookup](https://www.anbolink.com/tools/asn-
 ## FAQ
 
 **1. Can multiple devices use one Dedicated IP without turning it into a Shared IP?**
-Yes. AnBoLink imposes no device cap per account. Using your laptop and phone on one Dedicated IP does not make it shared—exclusivity counts external users, not your own devices.
+Yes. AnboVPN imposes no device cap per account. Using your laptop and phone on one Dedicated IP does not make it shared—exclusivity counts external users, not your own devices.
 
 **2. Is an ISP residential IP the same physical IP as my home router?**
 No. It is a remote address assigned from an ISP-registered network range in your chosen region with a comparable database classification, not your personal household connection.

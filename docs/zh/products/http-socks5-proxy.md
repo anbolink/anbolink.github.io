@@ -1,19 +1,19 @@
 ---
 title: HTTP / SOCKS5 代理 IP 接入
-description: 全面介绍 AnBoLink 独享 HTTP 与 SOCKS5 代理 IP：协议差异、指纹浏览器与脚本配置、来源 IP 白名单、30 秒同步与 TCP-only 能力边界。
+description: 全面介绍 安泊 VPN 独享 HTTP 与 SOCKS5 代理 IP：协议差异、指纹浏览器与脚本配置、来源 IP 白名单、30 秒同步与 TCP-only 能力边界。
 ---
 
 # HTTP / SOCKS5 代理 IP 接入
 
 **HTTP / SOCKS5 代理 IP** 是面向多环境隔离、指纹浏览器与自动化脚本的轻量接入方式。不需要在电脑上启动全局客户端或创建虚拟网卡，直接把主机、端口、用户名和密码填入目标软件的代理设置栏，即可让该应用独立走指定的 **独享 IP** 出站。
 
-![AnBoLink 代理 IP 页面：支持原生、住宅与家宽 IP 类型选择及 HTTP/SOCKS5/cURL 接入示例](/images/zh-proxy-ip.png)
+![安泊 VPN 代理 IP 页面：支持原生、住宅与家宽 IP 类型选择及 HTTP/SOCKS5/cURL 接入示例](/images/zh-proxy-ip.png)
 
-*AnBoLink 代理 IP 产品页：每个代理 IP 仅分配给一个账户，支持按地区与网络类型配置 HTTP 或 SOCKS5 接入*
+*安泊 VPN 代理 IP 产品页：每个代理 IP 仅分配给一个账户，支持按地区与网络类型配置 HTTP 或 SOCKS5 接入*
 
 ## HTTP 代理和 SOCKS5 代理差在哪里？该填哪个？
 
-很多人配置时会在「选 HTTP 还是选 SOCKS5」之间犹豫。实际上两者在 AnBoLink 共用同一套代理账号和流量额度，**差别不在快慢，而在协议层级与软件兼容性**：
+很多人配置时会在「选 HTTP 还是选 SOCKS5」之间犹豫。实际上两者在 安泊 VPN 共用同一套代理账号和流量额度，**差别不在快慢，而在协议层级与软件兼容性**：
 
 | 对比维度 | HTTP 代理（含 HTTPS `CONNECT`） | SOCKS5 代理 |
 |---|---|---|
@@ -27,7 +27,7 @@ description: 全面介绍 AnBoLink 独享 HTTP 与 SOCKS5 代理 IP：协议差�
 - 软件只提供了「HTTP 代理」框：填 HTTP。
 - 软件同时支持两者，且你在**国内网络环境直连测试指纹浏览器**时遇到 HTTP 代理反复报错 `ERR_CONNECTION_RESET`：**优先改填同一套账密的 SOCKS5 试试**（因为 HTTP `CONNECT` 会把目标域名明文写在请求头里，部分中间网络链路会对明文域名触发连接重置，而 SOCKS5 采用二进制格式封装目标地址）。详细排错对照见：[排查 HTTP 代理 ERR_CONNECTION_RESET 与 SOCKS5 对照](/zh/guides/http-proxy-connection-reset-vs-socks5)。
 
-## AnBoLink 代理 IP 的核心管理功能
+## 安泊 VPN 代理 IP 的核心管理功能
 
 ### 1. 一行格式与多环境批量复制
 在官网「一键导入」页面，每份代理资源会直接给出独立的主机、SOCKS5 / HTTP 端口、用户名、密码，以及按 `host:port:username:password` 排好的一行文本格式（SOCKS5 排在前面）。当账户下管理多个代理 IP 时，页面提供 **复制全部（SOCKS5 / HTTP）** 按钮，可直接整段粘进指纹浏览器批量导入框。

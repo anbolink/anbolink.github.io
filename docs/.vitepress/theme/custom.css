@@ -25,6 +25,12 @@
   border-radius: 12px;
 }
 
+.VPHero .name,
+.VPHero .text {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .vp-doc img {
   display: block;
   width: 100%;

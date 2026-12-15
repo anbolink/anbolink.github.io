@@ -7,13 +7,13 @@ description: Companion browser diagnostics at anbolink.com/tools for SOCKS5 & HT
 
 While [`proxy-check-cli`](/cli/getting-started) handles terminal batch checks and CI automation, inspecting **live browser behavior**—DNS resolvers, WebRTC ICE candidates, HTTP request headers, and bulk ASN lookups—is faster and clearer in a browser at [anbolink.com/tools](https://www.anbolink.com/tools).
 
-![AnBoLink Online Network Tools directory showing diagnostics cards (public IP masked)](/images/en-tools.png)
+![AnboVPN Online Network Tools directory showing diagnostics cards (public IP masked)](/images/en-tools.png)
 
-*AnBoLink Online Network Tools: batch proxy testing, bulk ASN lookup, DNS & WebRTC leak audits, and IP inspection*
+*AnboVPN Online Network Tools: batch proxy testing, bulk ASN lookup, DNS & WebRTC leak audits, and IP inspection*
 
 ## When to Use the CLI vs Browser Tools
 
-| Task | `proxy-check-cli` (Terminal) | AnBoLink Browser Tools |
+| Task | `proxy-check-cli` (Terminal) | AnboVPN Browser Tools |
 |---|---|---|
 | Bulk-test dozens of HTTP/SOCKS5 proxies | **Best fit**: concurrent `--file` & JSON output | Supports quick online batches up to 20 proxies |
 | Detect real local/public IP exposure via WebRTC | Not applicable (no browser engine) | **Best fit**: [WebRTC Leak Test](https://www.anbolink.com/tools/webrtc-leak) |

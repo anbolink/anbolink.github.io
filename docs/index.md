@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "AnBoLink Technical Docs"
-  text: "Dedicated Native, Residential & ISP IPs, Proxies, and Network Gateways"
-  tagline: "Engineering documentation for AnBoLink access modes—Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, Linux Network Gateways—paired with open-source diagnostics."
+  name: "AnboVPN Docs"
+  text: "Dedicated Native & ISP IPs, Proxies & Gateways"
+  tagline: "Engineering documentation for AnboVPN access modes—Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, Linux Network Gateways—paired with open-source diagnostics."
   image:
     src: /logo.png
-    alt: AnBoLink
+    alt: AnboVPN
   actions:
     - theme: brand
       text: Products & Access Modes
@@ -16,7 +16,7 @@ hero:
       text: Troubleshooting Guides
       link: /guides/http-proxy-connection-reset-vs-socks5
     - theme: alt
-      text: Visit anbolink.com
+      text: Visit Official Site
       link: https://www.anbolink.com
 
 features:

@@ -7,7 +7,7 @@ description: Debian/Ubuntu 部署 Linux 透明网关（旁路由）后出现网�
 
 在 Debian / Ubuntu 机器上部署好 **透明网关**（旁路由，见 [Linux 透明网关产品文档](/zh/products/linux-network-gateway)）后，局域网设备不需要各自安装客户端就能共用出口。但在实际家庭或办公网络环境中，一旦出现「能 ping 通却打不开大图网页」「出口 IP 变了但 DNS 还在走本地宽带」或「原本局域网投屏/NAS 找不到了」，建议按以下五步依次排查。
 
-![AnBoLink 在线 DNS 泄漏检测页面（IP 与敏感字段已做示例脱敏）](/images/zh-dns-leak.png)
+![安泊 VPN 在线 DNS 泄漏检测页面（IP 与敏感字段已做示例脱敏）](/images/zh-dns-leak.png)
 
 *在接入透明网关的设备上运行 DNS 泄漏检测，可直观核对处理请求的 DNS 解析器是否与网关出口地区一致*
 

@@ -1,4 +1,4 @@
-# AnBoLink Engineering Docs
+# AnboVPN Engineering Docs
 
 Bilingual (English / 简体中文) technical documentation for [`proxy-check-cli`](https://github.com/anbolink/proxy-check-cli) and network troubleshooting guides.
 

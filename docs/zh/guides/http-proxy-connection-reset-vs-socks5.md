@@ -9,9 +9,9 @@ description: 遇到指纹浏览器提示 HTTP 代理 ERR_CONNECTION_RESET 时，
 
 面对这类连接重置错误，切忌一边换 IP 一边改浏览器配置。按下面四步坚持「一次只改一个变量」的排查流程，最快两分钟就能定位根因。
 
-![AnBoLink 批量 SOCKS5 代理在线检测工具界面](/images/zh-socks5-test.png)
+![安泊 VPN 批量 SOCKS5 代理在线检测工具界面](/images/zh-socks5-test.png)
 
-*使用终端命令或 AnBoLink 在线代理检测工具，可以绕开指纹浏览器自身代理插件做独立验证*
+*使用终端命令或 安泊 VPN 在线代理检测工具，可以绕开指纹浏览器自身代理插件做独立验证*
 
 ## 第一步：脱离浏览器，先在终端验证代理节点本身
 
@@ -56,7 +56,7 @@ curl -v --socks5-hostname user:pass@198.51.100.10:1080 https://www.anbolink.com/
 
 如果切换协议后仍然连不上，对照下面三项逐一确认：
 
-- **确认端口与协议匹配**：部分服务商 `1080` 跑 SOCKS5、`8080` 跑 HTTP，也有服务商（如 AnBoLink 节点）在两个端口同时按首字节识别协议。务必按照控制台实际展示的端口号填写。
+- **确认端口与协议匹配**：部分服务商 `1080` 跑 SOCKS5、`8080` 跑 HTTP，也有服务商（如 安泊 VPN 节点）在两个端口同时按首字节识别协议。务必按照控制台实际展示的端口号填写。
 - **留意密码里的特殊字符**：如果用户名或密码包含 `@`、`:`、`/`、`#` 等字符，拼入 `http://user:pass@host:port` URL 时必须先做 URL 编码（或改用各字段分开填写的表单 / `host:port:user:pass` 格式）。
 - **关闭浏览器 UDP / QUIC 尝试**：许多 HTTP/SOCKS5 代理只转发 TCP（不支持 SOCKS5 UDP `ASSOCIATE`）。如果浏览器默认强制走基于 UDP 的 HTTP/3（QUIC）或 WebRTC STUN，建议关闭 QUIC 并配合 [WebRTC 泄漏检测](https://www.anbolink.com/zh/tools/webrtc-leak) 核对。
 
@@ -72,7 +72,7 @@ curl -v --socks5-hostname user:pass@198.51.100.10:1080 https://www.anbolink.com/
 这通常是浏览器环境内部开启了本地链式代理或驱动冲突，而不是远端代理 IP 故障。可以先对比另一款标准代理测试客户端，或通过官网 [在线代理检测](/zh/tools) 做交叉核对。
 
 **2. 换用 SOCKS5 之后，需要重新买一份代理套餐吗？**
-不需要。在 AnBoLink，同一份代理 IP 套餐的同一套主机、用户名与密码同时支持 HTTP 和 SOCKS5 两种协议，共享同一份流量额度。
+不需要。在 安泊 VPN，同一份代理 IP 套餐的同一套主机、用户名与密码同时支持 HTTP 和 SOCKS5 两种协议，共享同一份流量额度。
 
 **3. 遇到 `HTTP 407` 错误也是 `ERR_CONNECTION_RESET` 的同类问题吗？**
 不是。`407 Proxy Authentication Required` 说明本地已经成功连上了代理服务器，但代理拒绝了账号认证——通常是因为账密输入有误、特殊字符未编码、不在来源 IP 白名单内，或刚修改密码后未满约 30 秒节点同步周期。

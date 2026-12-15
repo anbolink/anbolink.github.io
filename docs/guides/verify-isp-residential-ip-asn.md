@@ -9,9 +9,9 @@ Product labels on a provider's website only tell you what is advertised; externa
 
 In less than a minute, you can audit any **Dedicated IP** or **HTTP/SOCKS5 proxy** address yourself.
 
-![AnBoLink Bulk IP to ASN lookup tool interface](/images/en-asn-lookup.png)
+![AnboVPN Bulk IP to ASN lookup tool interface](/images/en-asn-lookup.png)
 
-*AnBoLink Bulk ASN Lookup inspects BGP prefixes, ASN numbers, and organization names across up to 100 IPv4/IPv6 addresses*
+*AnboVPN Bulk ASN Lookup inspects BGP prefixes, ASN numbers, and organization names across up to 100 IPv4/IPv6 addresses*
 
 ## Understanding ASN Ownership
 
@@ -62,5 +62,5 @@ It is common to see one lookup site label an IP `Residential` while another labe
 **1. Why can a telecom carrier's IP appear as `Business` or `Hosting` in some lookups?**
 Large carriers often operate broadband consumer networks alongside enterprise transit and cloud subsidiaries under distinct ASNs or separated `/24` prefixes inside one ASN. Inspect the specific prefix and `netname`, not just the parent company brand.
 
-**2. Can I pick between Residential and ISP residential options on AnBoLink?**
+**2. Can I pick between Residential and ISP residential options on AnboVPN?**
 Yes—on [anbolink.com/residential-ip](https://www.anbolink.com/residential-ip), selecting a region displays whichever network types (Native, Residential, or ISP residential) are currently stocked there.

@@ -9,9 +9,9 @@ When wiring an **HTTP / SOCKS5 proxy** into an anti-detect / fingerprint browser
 
 Instead of swapping IPs blindly or changing multiple settings at once, isolate the root cause in four structured steps—changing **one variable at a time**.
 
-![AnBoLink Batch SOCKS5 Proxy Checker web tool](/images/en-socks5-test.png)
+![AnboVPN Batch SOCKS5 Proxy Checker web tool](/images/en-socks5-test.png)
 
-*Verify proxy reachability outside your browser wrapper with `proxy-check-cli` or AnBoLink's online proxy testers*
+*Verify proxy reachability outside your browser wrapper with `proxy-check-cli` or AnboVPN's online proxy testers*
 
 ## Step 1: Verify the Proxy Outside the Browser First
 
@@ -66,8 +66,8 @@ When a direct residential connection hits `ERR_CONNECTION_RESET` immediately aft
 
 ## FAQ
 
-**1. Do I need a separate plan to switch from HTTP to SOCKS5 on AnBoLink?**
-No. AnBoLink HTTP/SOCKS5 proxy resources accept both protocols on the same credentials and share the same monthly traffic balance.
+**1. Do I need a separate plan to switch from HTTP to SOCKS5 on AnboVPN?**
+No. AnboVPN HTTP/SOCKS5 proxy resources accept both protocols on the same credentials and share the same monthly traffic balance.
 
 **2. Is `HTTP 407` related to `ERR_CONNECTION_RESET`?**
 No. `407 Proxy Authentication Required` means your client successfully reached the proxy server, which then rejected authentication—check for typos, unencoded URL characters, IP allowlist mismatches, or wait ~30 seconds if you recently rotated the password.

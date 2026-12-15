@@ -9,9 +9,9 @@ description: Install and run @anbolink/proxy-check-cli to batch-check HTTP CONNE
 
 Running a quick CLI check before pasting credentials into fingerprint browsers or automation scripts immediately separates credential typos, character-encoding bugs, protocol resets, and browser plugin conflicts.
 
-![AnBoLink Batch SOCKS5 Proxy Checker web tool](/images/en-socks5-test.png)
+![AnboVPN Batch SOCKS5 Proxy Checker web tool](/images/en-socks5-test.png)
 
-*Use `proxy-check-cli` in the terminal for local or CI checks, or AnBoLink's online SOCKS5 tester directly in a browser*
+*Use `proxy-check-cli` in the terminal for local or CI checks, or AnboVPN's online SOCKS5 tester directly in a browser*
 
 ## Installation & Quick Run
 

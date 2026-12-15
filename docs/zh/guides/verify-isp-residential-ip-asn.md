@@ -9,9 +9,9 @@ description: 通过自治系统编号（ASN）、WHOIS/RDAP 组织登记、IP �
 
 学会在几十秒内读懂 **ASN（自治系统号）**、组织名称与数据库分类，可以帮你自己验证任何一个出口 IP 的底色，不再盲信单一评分网站的结论。
 
-![AnBoLink 批量查询 IP 的 ASN 工具页面](/images/zh-asn-lookup.png)
+![安泊 VPN 批量查询 IP 的 ASN 工具页面](/images/zh-asn-lookup.png)
 
-*使用 AnBoLink 批量 ASN 查询工具，可一次粘贴多个 IPv4/IPv6 地址，基于公开 BGP 路由查看所属网段与 ASN 机构*
+*使用 安泊 VPN 批量 ASN 查询工具，可一次粘贴多个 IPv4/IPv6 地址，基于公开 BGP 路由查看所属网段与 ASN 机构*
 
 ## 先理清一个核心概念：ASN 是什么？
 
@@ -72,5 +72,5 @@ curl https://www.anbolink.com/ip
 **1. 为什么有些宽带运营商名下的 IP 也会被标成 Business 或 Hosting？**
 许多大型电信运营商同时经营家庭宽带业务和企业专线/IDC 托管业务。同一家运营商名下可能持有多个不同的 ASN，或在同一个 ASN 内将不同 `/24` 前缀分别用于家宽和商业机房，因此要结合具体前缀和用途字段一起看。
 
-**2. 在 AnBoLink 可以自己指定购买住宅 IP 或 ISP 家宽 IP 吗？**
+**2. 在 安泊 VPN 可以自己指定购买住宅 IP 或 ISP 家宽 IP 吗？**
 可以。在 [独享 IP 页面](https://www.anbolink.com/zh/residential-ip) 选择目标国家/地区后，如果该地区同时在售多种网络类型，页面会直接列出原生、住宅、家宽选项供挑选；如果某地区仅在售其中一种类型，则只显示可用那一种。

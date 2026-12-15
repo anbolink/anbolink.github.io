@@ -7,9 +7,9 @@ description: Byte-level breakdown of RFC 1928/1929 SOCKS5 and RFC 9110 HTTP CONN
 
 Understanding the exact packets exchanged before TLS encryption begins makes it easy to separate authentication mistakes, port mismatches, network resets, and destination-side rejections.
 
-![AnBoLink HTTP/SOCKS5 Proxy access page showing protocol formats](/images/en-proxy-ip.png)
+![AnboVPN HTTP/SOCKS5 Proxy access page showing protocol formats](/images/en-proxy-ip.png)
 
-*HTTP and SOCKS5 share the same credentials on AnBoLink proxy nodes while differing at the handshake protocol layer*
+*HTTP and SOCKS5 share the same credentials on AnboVPN proxy nodes while differing at the handshake protocol layer*
 
 ## Five-Stage Handshake Comparison
 

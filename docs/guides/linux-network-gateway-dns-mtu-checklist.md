@@ -7,7 +7,7 @@ description: Five-step checklist for debugging Linux Network Gateway issues—se
 
 After deploying a **Network gateway** (side router on Debian or Ubuntu, see [Linux Network Gateway Docs](/products/linux-network-gateway)), LAN devices route through the gateway host transparently. If pages stall mid-load, DNS resolves to your local ISP, or local casting/NAS access breaks, run through these five checks in order.
 
-![AnBoLink DNS Leak Test tool interface (exit IP and ISP masked for illustration)](/images/en-dns-leak.png)
+![AnboVPN DNS Leak Test tool interface (exit IP and ISP masked for illustration)](/images/en-dns-leak.png)
 
 *Verify on a device behind your Linux gateway that DNS queries resolve inside the expected exit region rather than your local ISP*
 

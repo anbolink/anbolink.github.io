@@ -1,19 +1,19 @@
 ---
 title: Linux Network Gateway
-description: Deploy AnBoLink's Linux Network Gateway (side router / transparent proxy) on Debian or Ubuntu amd64/arm64 hosts—comparison with per-device apps, 5-step setup, and operational limits.
+description: Deploy AnboVPN's Linux Network Gateway (side router / transparent proxy) on Debian or Ubuntu amd64/arm64 hosts—comparison with per-device apps, 5-step setup, and operational limits.
 ---
 
 # Linux Network Gateway
 
 A **Network gateway** (commonly called a **side router** or transparent proxy) runs proxy routing on a single always-on Linux machine. Any LAN device or workstation pointed to it as its default gateway and DNS server routes out transparently—**with zero client software installed on the downstream devices**.
 
-![AnBoLink Network Gateway product page showing multi-device routing and Debian/Ubuntu one-line deployment](/images/en-gateway.png)
+![AnboVPN Network Gateway product page showing multi-device routing and Debian/Ubuntu one-line deployment](/images/en-gateway.png)
 
-*AnBoLink Network Gateway page: centralize routing on one Debian or Ubuntu host for multiple devices*
+*AnboVPN Network Gateway page: centralize routing on one Debian or Ubuntu host for multiple devices*
 
 ## Client App per Device vs Linux Network Gateway
 
-If a computer or phone can run the AnBoLink client natively, installing the app gives finer control (app-level routing and TUN mode). Use a **Network gateway** for devices that cannot run apps—or when a team wants zero-config shared routing on a local subnet:
+If a computer or phone can run the AnboVPN client natively, installing the app gives finer control (app-level routing and TUN mode). Use a **Network gateway** for devices that cannot run apps—or when a team wants zero-config shared routing on a local subnet:
 
 | Comparison | App on Each Device | Linux Network Gateway |
 |---|---|---|
@@ -26,7 +26,7 @@ If a computer or phone can run the AnBoLink client natively, installing the app 
 
 ## Prerequisites Before Deployment
 
-1. **OS & architecture**: **Debian** or **Ubuntu** (`amd64` or `arm64`), such as a small Linux box, mini-PC, soft router, or VM. **AnBoLink does not ship consumer router firmware or router apps.**
+1. **OS & architecture**: **Debian** or **Ubuntu** (`amd64` or `arm64`), such as a small Linux box, mini-PC, soft router, or VM. **AnboVPN does not ship consumer router firmware or router apps.**
 2. **Root privileges**: The single-line install command from your dashboard must run as `root`.
 3. **Static LAN IP**: Assign a DHCP reservation or static IP (for example `192.168.1.50`) so the gateway address never drifts after reboots.
 4. **One fixed region**: Choose your region carefully at checkout on the [Network Gateway page](https://www.anbolink.com/gateway); gateway plans do not switch regions dynamically.

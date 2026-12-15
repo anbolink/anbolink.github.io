@@ -5,13 +5,13 @@ description: 安装并运行开源零依赖工具 @anbolink/proxy-check-cli，�
 
 # `proxy-check-cli` 快速上手
 
-[`proxy-check-cli`](https://github.com/anbolink/proxy-check-cli) 是 AnBoLink 开源的零第三方依赖 Node.js（`>= 20`）命令行工具，用来直接验证 **HTTP CONNECT** 和 **SOCKS5**（`socks5://` / `socks5h://`）代理的握手连通性与出口信息。
+[`proxy-check-cli`](https://github.com/anbolink/proxy-check-cli) 是 安泊 VPN 开源的零第三方依赖 Node.js（`>= 20`）命令行工具，用来直接验证 **HTTP CONNECT** 和 **SOCKS5**（`socks5://` / `socks5h://`）代理的握手连通性与出口信息。
 
 在把代理凭据写入指纹浏览器、桌面客户端或自动化脚本前，先用 CLI 批量自检一次，可以第一时间筛掉账号过期、密码特殊字符未转义、端口填反或中间链路 Reset 等问题。
 
-![AnBoLink 在线 SOCKS5 代理检测工具（适合免装终端时浏览器快速核验）](/images/zh-socks5-test.png)
+![安泊 VPN 在线 SOCKS5 代理检测工具（适合免装终端时浏览器快速核验）](/images/zh-socks5-test.png)
 
-*本地终端批测可使用 `proxy-check-cli`，无需终端时也可直接用 AnBoLink 浏览器端在线检测工具*
+*本地终端批测可使用 `proxy-check-cli`，无需终端时也可直接用 安泊 VPN 浏览器端在线检测工具*
 
 ## 安装与运行
 

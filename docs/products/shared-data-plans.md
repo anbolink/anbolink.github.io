@@ -1,15 +1,15 @@
 ---
 title: Shared IP Data Plans
-description: Guide to AnBoLink Shared IP Data Plans across Windows, macOS, Android, Linux, Chrome extension, third-party subscriptions, pending activation, and queued plans.
+description: Guide to AnboVPN Shared IP Data Plans across Windows, macOS, Android, Linux, Chrome extension, third-party subscriptions, pending activation, and queued plans.
 ---
 
 # Shared IP Data Plans
 
 **Shared IP Data Plans** provide flexible, multi-device connectivity when you want to switch between regions freely without pinning a single dedicated address. Many customers share the same pool of exit nodes, so the visible public IP can vary across regions and sessions.
 
-![AnBoLink Pricing & Data Plans page showing Shared IP tiers and navigation to Dedicated, Proxy, and Gateway plans](/images/en-pricing.png)
+![AnboVPN Pricing & Data Plans page showing Shared IP tiers and navigation to Dedicated, Proxy, and Gateway plans](/images/en-pricing.png)
 
-*AnBoLink Data Plans page displaying Shared IP billing cycles, the 10 GB sign-up trial, and dedicated access tabs*
+*AnboVPN Data Plans page displaying Shared IP billing cycles, the 10 GB sign-up trial, and dedicated access tabs*
 
 ## Supported Clients & Third-Party Ecosystem
 

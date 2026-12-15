@@ -11,9 +11,9 @@ function toCleanPath(relativePath: string): string {
 }
 
 export default defineConfig({
-  title: "AnBoLink Technical Docs",
+  title: "AnboVPN Technical Docs",
   description:
-    "Technical documentation for AnBoLink: Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, Linux Network Gateways, and open-source diagnostics.",
+    "Technical documentation for AnboVPN: Shared IP Data Plans, Dedicated Native & ISP Residential IPs, HTTP/SOCKS5 Proxies, Linux Network Gateways, and open-source diagnostics.",
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -43,7 +43,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: "/logo.png",
-    siteTitle: "AnBoLink Docs",
+    siteTitle: "AnboVPN Docs",
     search: {
       provider: "local"
     },
@@ -66,7 +66,7 @@ export default defineConfig({
           },
           { text: "CLI", link: "/cli/getting-started", activeMatch: "^/cli/" },
           { text: "Online Tools", link: "/tools" },
-          { text: "AnBoLink.com", link: "https://www.anbolink.com" }
+          { text: "Official Site", link: "https://www.anbolink.com" }
         ],
         sidebar: [
           {
@@ -113,7 +113,7 @@ export default defineConfig({
         ],
         footer: {
           message: "MIT Licensed · Open-Source Networking & IP Access Documentation",
-          copyright: "Copyright © 2026 AnBoLink · https://www.anbolink.com"
+          copyright: "Copyright © 2026 AnboVPN · https://www.anbolink.com"
         }
       }
     },
@@ -121,9 +121,9 @@ export default defineConfig({
       label: "简体中文",
       lang: "zh-CN",
       link: "/zh/",
-      title: "AnBoLink 技术文档",
+      title: "安泊 VPN 技术文档",
       description:
-        "AnBoLink 通用流量套餐、独享原生/住宅/家宽 IP、HTTP/SOCKS5 代理 IP、Linux 透明网关接入文档与开源网络排错指南。",
+        "安泊 VPN 通用流量套餐、独享原生/住宅/家宽 IP、HTTP/SOCKS5 代理 IP、Linux 透明网关接入文档与开源网络排错指南。",
       themeConfig: {
         nav: [
           { text: "产品与接入", link: "/zh/products/overview", activeMatch: "^/zh/products/" },
@@ -134,7 +134,7 @@ export default defineConfig({
           },
           { text: "CLI 工具", link: "/zh/cli/getting-started", activeMatch: "^/zh/cli/" },
           { text: "在线检测", link: "/zh/tools" },
-          { text: "AnBoLink 官网", link: "https://www.anbolink.com/zh" }
+          { text: "安泊 VPN 官网", link: "https://www.anbolink.com/zh" }
         ],
         sidebar: [
           {
@@ -184,7 +184,7 @@ export default defineConfig({
         },
         footer: {
           message: "MIT 开源协议 · IP 接入架构与网络排错文档",
-          copyright: "Copyright © 2026 AnBoLink · https://www.anbolink.com/zh"
+          copyright: "Copyright © 2026 安泊 VPN · https://www.anbolink.com/zh"
         }
       }
     }

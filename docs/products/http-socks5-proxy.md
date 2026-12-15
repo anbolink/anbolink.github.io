@@ -1,19 +1,19 @@
 ---
 title: HTTP / SOCKS5 Proxy Access
-description: Complete guide to AnBoLink HTTP CONNECT and SOCKS5 proxy access—protocol differences, batch format, IP allowlists, 30-second credential sync, and TCP-only scope.
+description: Complete guide to AnboVPN HTTP CONNECT and SOCKS5 proxy access—protocol differences, batch format, IP allowlists, 30-second credential sync, and TCP-only scope.
 ---
 
 # HTTP / SOCKS5 Proxy Access
 
 **HTTP / SOCKS5 proxy** access lets fingerprint browsers, CLI utilities, and backend scripts connect directly through a single-tenant **Dedicated IP** using `host:port:user:pass` credentials—with **no local VPN client or virtual network adapter required**.
 
-![AnBoLink HTTP/SOCKS5 Proxy page displaying protocol tabs and connection formats](/images/en-proxy-ip.png)
+![AnboVPN HTTP/SOCKS5 Proxy page displaying protocol tabs and connection formats](/images/en-proxy-ip.png)
 
-*AnBoLink HTTP/SOCKS5 Proxy page: single-tenant credentials ready for browsers, scripts, and cURL*
+*AnboVPN HTTP/SOCKS5 Proxy page: single-tenant credentials ready for browsers, scripts, and cURL*
 
 ## HTTP Proxy vs SOCKS5: Which Should You Configure?
 
-Both protocols run on the same AnBoLink credentials and share the same data balance. Neither is inherently faster—choose based on what your software expects and how your local network behaves:
+Both protocols run on the same AnboVPN credentials and share the same data balance. Neither is inherently faster—choose based on what your software expects and how your local network behaves:
 
 | Dimension | HTTP Proxy (with HTTPS `CONNECT`) | SOCKS5 Proxy |
 |---|---|---|
@@ -35,7 +35,7 @@ Both protocols run on the same AnBoLink credentials and share the same data bala
 
 ## Explicit Service Boundaries
 
-- **TCP-only (no SOCKS5 UDP)**: The proxy daemon supports HTTP and SOCKS5 TCP connections only; SOCKS5 UDP `ASSOCIATE` and UDP-based QUIC/HTTP3 are not supported. Use the AnBoLink client if an app requires UDP.
+- **TCP-only (no SOCKS5 UDP)**: The proxy daemon supports HTTP and SOCKS5 TCP connections only; SOCKS5 UDP `ASSOCIATE` and UDP-based QUIC/HTTP3 are not supported. Use the AnboVPN client if an app requires UDP.
 - **No rotating pools**: Each proxy plan maps to one static single-tenant IP rather than rotating per request.
 - **Outbound blocks**: Port `25` (SMTP) and private/internal IP ranges are blocked outbound.
 - **Separate data balance**: Proxy packages keep their own traffic balance separate from Shared IP, Dedicated IP, and Network gateway plans.

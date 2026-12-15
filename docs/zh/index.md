@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "AnBoLink 技术文档"
-  text: "通用流量 · 独享原生/住宅/家宽 IP · 代理 IP · 透明网关"
-  tagline: "围绕 AnBoLink 四大核心接入方式（共享 IP 流量套餐、独享原生/住宅/家宽 IP、HTTP/SOCKS5 代理 IP、Linux 透明网关）的架构选型、排错指南与开源诊断工具。"
+  name: "安泊 VPN 技术文档"
+  text: "独享住宅 / 家宽 IP、代理与透明网关"
+  tagline: "围绕 安泊 VPN 四大核心接入方式（共享 IP 流量套餐、独享原生/住宅/家宽 IP、HTTP/SOCKS5 代理 IP、Linux 透明网关）的架构选型、排错指南与开源诊断工具。"
   image:
     src: /logo.png
-    alt: AnBoLink
+    alt: 安泊 VPN
   actions:
     - theme: brand
       text: 产品与接入选型
@@ -16,7 +16,7 @@ hero:
       text: 工程排错指南
       link: /zh/guides/http-proxy-connection-reset-vs-socks5
     - theme: alt
-      text: 访问 AnBoLink 官网
+      text: 访问 安泊 VPN 官网
       link: https://www.anbolink.com/zh
 
 features:
